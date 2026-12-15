@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOGETHER — Социальный планировщик + Мини-игра</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-name">together.</span>
+        <span class="brand-tag">PRO 2.1</span>
+      </div>
+
+      <div class="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+
+      <nav class="nav-list">
+        <a href="#overview" class="nav-item active">Обзор</a>
+        <a href="#minigame" class="nav-item">Мини-игра и призы <span class="badge" id="prizesCount">0</span></a>
+        <a href="#plans" class="nav-item">Мои планы <span class="badge" id="plansCount">0</span></a>
+        <a href="#availability" class="nav-item">Свободное время</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="mini-avatar">Я</div>
+        <div>
+          <div class="profile-title">Мой профиль</div>
+          <div class="profile-sub" id="rankLabel">Новичок встреч</div>
+        </div>
+      </div>
+
+      <div class="prizes-box">
+        <div class="prizes-title">🏆 Коллекция призов</div>
+        <div class="prizes-list" id="prizesShelf">
+          <span>Выбери сложность и пройди игру, чтобы открыть призы!</span>
+        </div>
+      </div>
+
+      <div class="promo-box">
+        <div class="promo-title">✦ Больше вместе</div>
+        <p class="promo-text">3 уровня сложности, разные призы и тёплые пожелания каждый день.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="overview">
+        <div class="breadcrumbs">
+          <span>together.</span>
+          <span>/</span>
+          <span>Моё пространство</span>
+          <span>/</span>
+          <strong>Обзор</strong>
+        </div>
+        <div class="user-pill">
+          <span class="avatar-dot">Я</span>
+          <span>ТВОЁ ПРОСТРАНСТВО</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow">✦ MAKE TIME FOR EACH OTHER</div>
+        <h1 class="hero-title">Хорошие моменты начинаются <em>вместе.</em></h1>
+        <p class="hero-subtitle">
+          Приглашай друзей, планируй встречи, отмечай свободные часы и открывай призы разных уровней редкости.
+        </p>
+
+        <div class="actions-row">
+          <button class="action-card primary" id="openPlanBtn" type="button">
+            <span class="action-main">+ Создать план</span>
+            <span class="action-desc">Позвать друзей куда-нибудь ↗</span>
+          </button>
+
+          <button class="action-card" id="scrollGameBtn" type="button">
+            <span class="action-main">🎮 Мини-игра (3 уровня)</span>
+            <span class="action-desc">Лёгкий, Средний и Сложный ↗</span>
+          </button>
+
+          <button class="action-card" id="greetBtn" type="button">
+            <span class="action-main">♡ Пожелание дня</span>
+            <span class="action-desc">Открыть тёплую карточку ↗</span>
+          </button>
+
+          <button class="action-card" id="scrollScheduleBtn" type="button">
+            <span class="action-main">◷ Моё расписание</span>
+            <span class="action-desc">Отметить свободные часы ↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" id="minigame">
+        <div class="panel-header">
+          <div>
+            <div class="eyebrow">МИНИ-ИГРА • ЛОВЕЦ МОМЕНТОВ</div>
+            <h2 id="gameHeading">Поймай 8 звёзд за 16 секунд</h2>
+            <p class="panel-sub" id="gameSub">Выбери сложность ниже — чем сложнее режим, тем ценнее приз!</p>
+          </div>
+          <button class="btn btn-primary" id="startGameBtn" type="button">▶ Начать игру</button>
+        </div>
+
+        <div class="difficulty-bar" role="group" aria-label="Выбор сложности">
+          <button type="button" class="diff-btn active" data-diff="easy">
+            <span>🌿 Лёгкий</span>
+            <span class="diff-sub">8 звёзд • 16 сек • Обычные призы</span>
+          </button>
+          <button type="button" class="diff-btn" data-diff="medium">
+            <span>⚡ Средний</span>
+            <span class="diff-sub">12 звёзд • 14 сек • Редкие призы</span>
+          </button>
+          <button type="button" class="diff-btn" data-diff="hard">
+            <span>🔥 Сложный</span>
+            <span class="diff-sub">16 звёзд • 12 сек • Легендарные призы</span>
+          </button>
+        </div>
+
+        <div class="game-layout">
+          <div class="game-arena" id="gameArena">
+            <div class="game-hud">
+              <span class="hud-pill">⭐ Очки: <strong id="scoreVal">0</strong> / <span id="goalVal">8</span></span>
+              <span class="hud-pill">🎯 Режим: <strong id="diffHudVal">Лёгкий</strong></span>
+              <span class="hud-pill">⏱ Время: <strong id="timeVal">16</strong>с</span>
+            </div>
+
+            <div class="game-overlay" id="gameOverlay">
+              <div style="font-size: 32px;">✨</div>
+              <strong id="overlayTitle">Готов поймать удачу?</strong>
+              <span id="overlayDesc" style="font-size: 13px; color: var(--muted); max-width: 320px;">
+                Выбери сложность и кликай по звёздам, пока не вышло время.
+              </span>
+              <button class="btn btn-primary" id="overlayStartBtn" type="button">Играть</button>
+            </div>
+          </div>
+
+          <div class="reward-card">
+            <div>
+              <span class="reward-badge" id="rewardBadge">🎁 Сундук наград</span>
+              <h3 class="reward-title" id="rewardTitle" style="margin-top: 10px;">Пройди уровень, чтобы открыть приз</h3>
+              <p class="reward-desc" id="rewardPerk"></p>
+              <p class="reward-wish" id="rewardWish">
+                На Лёгком выпадают уютные призы, на Среднем — редкие значки, а на Сложном — легендарные трофеи и особые пожелания.
+              </p>
+            </div>
+            <button class="btn btn-secondary" id="newWishBtn" type="button">✨ Новое пожелание</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="plans">
+        <div class="panel-header">
+          <div>
+            <div class="eyebrow">НЕ ПРОПУСТИ</div>
+            <h2>Ближайшие планы</h2>
+          </div>
+          <button class="btn btn-primary" id="addPlanTopBtn" type="button">+ Новый план</button>
+        </div>
+
+        <div id="plansContainer" class="plans-grid">
+          <div class="empty-state" id="emptyPlans">
+            <div style="font-weight: 600; font-size: 16px; margin-bottom: 6px;">✦ Пока планов нет</div>
+            <p style="color: var(--muted); margin: 0 0 16px; font-size: 14px;">Создай первую встречу и пригласи друзей.</p>
+            <button class="btn btn-secondary" id="emptyCreateBtn" type="button">Создать план</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="availability">
+        <div class="panel-header">
+          <div>
+            <div class="eyebrow">ТВОЁ ВРЕМЯ</div>
+            <h2>Когда ты свободен?</h2>
+            <p class="panel-sub">Личный график — отметь удобные часы, чтобы друзьям было проще выбрать время.</p>
+          </div>
+          <div class="week-controls">
+            <button class="icon-btn" id="prevWeekBtn" type="button">&lt;</button>
+            <span class="week-label" id="weekLabel">Эта неделя</span>
+            <button class="icon-btn" id="nextWeekBtn" type="button">&gt;</button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot free"></i> Свободен</span>
+          <span><i class="dot unset"></i> Не отмечено</span>
+          <span>Нажми на ячейку, чтобы изменить</span>
+        </div>
+
+        <div class="schedule-wrap">
+          <table class="schedule-table" id="scheduleTable"></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="planModal">
+    <form method="dialog" class="modal-card" id="planForm">
+      <h3>Новый план</h3>
+      <label class="field">
+        <span>Название встречи</span>
+        <input type="text" id="planTitle" placeholder="Например: Настолки и пицца" required />
+      </label>
+      <label class="field">
+        <span>Категория</span>
+        <select id="planCategory">
+          <option value="☕ Встреча">☕ Встреча</option>
+          <option value="🎉 Праздник">🎉 Праздник</option>
+          <option value="🎮 Игры / Кино">🎮 Игры / Кино</option>
+          <option value="🚶 Прогулка">🚶 Прогулка</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Когда</span>
+        <input type="text" id="planTime" placeholder="Суббота, 18:30" required />
+      </label>
+      <label class="field">
+        <span>С кем</span>
+        <input type="text" id="planFriends" placeholder="Аня, Тимур, Лера" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelPlanBtn">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html> 
+
+
